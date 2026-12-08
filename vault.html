@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Vault • My Cozy Space</title>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(160deg, #dce8ff 0%, #e6dfff 50%, #f1e6ff 100%);
+      --header-white: rgba(255, 255, 255, 0.92);
+      --card-white: #ffffff;
+      --indigo-dark: #2e2a72;
+      --pill-soft: #e6ebff;
+      --blue-purple-gradient: linear-gradient(135deg, #4f8ef7 0%, #7b61ff 50%, #a855f7 100%);
+      --text-main: #232054;
+      --text-muted: #555285;
+      --border-soft: #dcd8f8;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg-gradient);
+      min-height: 100vh;
+      color: var(--text-main);
+      padding-bottom: 70px;
+    }
+
+    .top-bar {
+      background: var(--header-white);
+      padding: 18px 20px;
+      box-shadow: 0 2px 14px rgba(79, 70, 181, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .top-bar-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .site-brand {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--indigo-dark);
+      margin: 0;
+      text-decoration: none;
+    }
+
+    .home-back-btn {
+      text-decoration: none;
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      background: var(--pill-soft);
+      color: var(--indigo-dark);
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 28px 20px;
+    }
+
+    .lock-screen {
+      background: var(--card-white);
+      border-radius: 24px;
+      padding: 36px 24px;
+      margin-top: 20px;
+      text-align: center;
+      box-shadow: 0 8px 26px rgba(79, 70, 181, 0.12);
+    }
+
+    .lock-icon {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #dce8ff, #eae0ff);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      margin-bottom: 14px;
+    }
+
+    .lock-title { font-size: 1.7rem; font-weight: 800; color: var(--indigo-dark); margin: 0 0 6px; }
+    .lock-sub { font-size: 0.94rem; color: var(--text-muted); margin: 0 0 22px; }
+
+    .pin-input {
+      width: 100%;
+      max-width: 260px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-soft);
+      font-size: 1.1rem;
+      text-align: center;
+      letter-spacing: 3px;
+      color: #232054;
+      background: #ffffff;
+      display: block;
+      margin: 0 auto 14px;
+    }
+
+    .btn-primary {
+      background: var(--blue-purple-gradient);
+      color: #ffffff;
+      border: none;
+      padding: 11px 24px;
+      border-radius: 999px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .error-msg { color: #e11d48; font-size: 0.86rem; font-weight: 600; margin: 10px 0 0; min-height: 20px; }
+    .vault-content { display: none; }
+    .vault-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
+    .page-title { font-size: 2rem; font-weight: 800; color: var(--indigo-dark); margin: 0 0 4px; }
+    .page-subtitle { font-size: 0.95rem; color: var(--text-muted); margin: 0; }
+    .vault-actions { display: flex; gap: 8px; }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--indigo-dark);
+      border: 1.5px solid var(--border-soft);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .write-card {
+      background: var(--card-white);
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 24px;
+      box-shadow: 0 6px 20px rgba(79, 142, 247, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-soft);
+      font-size: 0.95rem;
+      font-family: inherit;
+      background-color: #ffffff;
+      color: #232054;
+    }
+
+    textarea { min-height: 120px; resize: vertical; line-height: 1.55; }
+    .secret-card { background: var(--card-white); border-radius: 18px; padding: 20px 22px; margin-bottom: 14px; box-shadow: 0 4px 16px rgba(79, 70, 181, 0.08); }
+    .secret-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .secret-title { font-size: 1.14rem; font-weight: 700; color: var(--indigo-dark); margin: 0; }
+    .secret-body { font-size: 0.95rem; color: var(--text-main); line-height: 1.6; margin: 0; white-space: pre-wrap; }
+    .btn-delete { background: transparent; border: none; color: #938eb8; font-size: 0.82rem; cursor: pointer; }
+    .btn-delete:hover { color: #e11d48; }
+    .empty-box { background: rgba(255, 255, 255, 0.7); border: 1.5px dashed #c4bdf5; border-radius: 18px; padding: 28px 20px; text-align: center; color: var(--text-muted); }
+  </style>
+</head>
+
+<body>
+
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <a href="index.html" class="site-brand">🦋 My Cozy Space</a>
+      <a href="index.html" class="home-back-btn">← Home</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="lock-screen" id="lockScreen">
+      <div class="lock-icon">🔒</div>
+      <h1 class="lock-title">The Vault</h1>
+      <p class="lock-sub" id="lockHint">Enter your passcode to unlock (default is 1234).</p>
+      <input type="password" id="pinInput" class="pin-input" placeholder="••••">
+      <button type="button" id="unlockBtn" class="btn-primary">Unlock Vault</button>
+      <p class="error-msg" id="errorMsg"></p>
+    </div>
+
+    <div class="vault-content" id="vaultContent">
+      <div class="vault-header">
+        <div>
+          <h1 class="page-title">🔓 The Vault</h1>
+          <p class="page-subtitle">Your private space for secrets, thoughts, and personal notes.</p>
+        </div>
+        <div class="vault-actions">
+          <button type="button" id="changePinBtn" class="btn-secondary">🔑 Change PIN</button>
+          <button type="button" id="lockBtn" class="btn-secondary">🔒 Lock</button>
+        </div>
+      </div>
+
+      <div class="write-card">
+        <input type="text" id="secretTitle" placeholder="Secret title...">
+        <textarea id="secretText" placeholder="Write something only for your eyes..."></textarea>
+        <button type="button" id="saveSecretBtn" class="btn-primary" style="align-self: flex-end;">Save to Vault</button>
+      </div>
+
+      <div id="secretsList"></div>
+    </div>
+  </main>
+
+  <script>
+    const PIN_KEY = 'cozySpace_vault_pin';
+    const DATA_KEY = 'cozySpace_vault_notes';
+    let secrets = [];
+
+    try {
+      const saved = localStorage.getItem(DATA_KEY);
+      if (saved) secrets = JSON.parse(saved);
+    } catch (e) { secrets = []; }
+
+    function getPin() {
+      try { return localStorage.getItem(PIN_KEY) || '1234'; } catch (e) { return '1234'; }
+    }
+
+    function updateHint() {
+      try {
+        if (localStorage.getItem(PIN_KEY)) {
+          document.getElementById('lockHint').textContent = 'Enter your private passcode to unlock.';
+        }
+      } catch (e) {}
+    }
+
+    function persistSecrets() {
+      try { localStorage.setItem(DATA_KEY, JSON.stringify(secrets)); } catch (e) {}
+    }
+
+    function escapeText(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function unlockVault() {
+      const entered = document.getElementById('pinInput').value;
+      if (entered === getPin()) {
+        document.getElementById('errorMsg').textContent = '';
+        document.getElementById('pinInput').value = '';
+        document.getElementById('lockScreen').style.display = 'none';
+        document.getElementById('vaultContent').style.display = 'block';
+        renderSecrets();
+      } else {
+        document.getElementById('errorMsg').textContent = 'Incorrect passcode. Try again!';
+      }
+    }
+
+    function renderSecrets() {
+      const container = document.getElementById('secretsList');
+      if (secrets.length === 0) {
+        container.innerHTML = '<div class="empty-box">Your vault is empty. Save a private note above!</div>';
+        return;
+      }
+      container.innerHTML = secrets.map(item => '<div class="secret-card">' +
+        '<div class="secret-top">' +
+          '<h3 class="secret-title">' + escapeText(item.title) + '</h3>' +
+          '<button type="button" class="btn-delete" data-id="' + item.id + '">Delete</button>' +
+        '</div>' +
+        '<p class="secret-body">' + escapeText(item.text) + '</p>' +
+      '</div>').join('');
+    }
+
+    document.getElementById('unlockBtn').addEventListener('click', unlockVault);
+    document.getElementById('pinInput').addEventListener('keypress', function (e) { if (e.key === 'Enter') unlockVault(); });
+
+    document.getElementById('lockBtn').addEventListener('click', function () {
+      document.getElementById('vaultContent').style.display = 'none';
+      document.getElementById('lockScreen').style.display = 'block';
+    });
+
+    document.getElementById('changePinBtn').addEventListener('click', function () {
+      const newPin = prompt('Enter a new passcode for The Vault:');
+      if (newPin && newPin.trim().length >= 3) {
+        try { localStorage.setItem(PIN_KEY, newPin.trim()); alert('Passcode updated!'); } catch (e) {}
+      } else if (newPin !== null) {
+        alert('Please enter at least 3 characters.');
+      }
+    });
+
+    document.getElementById('saveSecretBtn').addEventListener('click', function () {
+      const titleEl = document.getElementById('secretTitle');
+      const textEl = document.getElementById('secretText');
+      const title = titleEl.value.trim();
+      const text = textEl.value.trim();
+      if (!title || !text) { alert('Please enter both a title and a note!'); return; }
+      secrets.unshift({ id: Date.now(), title: title, text: text });
+      persistSecrets();
+      titleEl.value = '';
+      textEl.value = '';
+      renderSecrets();
+    });
+
+    document.getElementById('secretsList').addEventListener('click', function (e) {
+      const delBtn = e.target.closest('.btn-delete');
+      if (!delBtn) return;
+      const id = Number(delBtn.getAttribute('data-id'));
+      secrets = secrets.filter(item => item.id !== id);
+      persistSecrets();
+      renderSecrets();
+    });
+
+    updateHint();
+  </script>
+</body>
+</html>

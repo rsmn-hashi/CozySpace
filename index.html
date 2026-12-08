@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Cozy Space</title>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(160deg, #dce8ff 0%, #e6dfff 50%, #f1e6ff 100%);
+      --header-white: rgba(255, 255, 255, 0.92);
+      --card-white: #ffffff;
+      --indigo-dark: #2e2a72;
+      --indigo-mid: #4f46b5;
+      --pill-soft: #e6ebff;
+      --blue-purple-gradient: linear-gradient(135deg, #4f8ef7 0%, #7b61ff 50%, #a855f7 100%);
+      --text-main: #232054;
+      --text-muted: #555285;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg-gradient);
+      min-height: 100vh;
+      color: var(--text-main);
+      padding-bottom: 70px;
+    }
+
+    .top-bar {
+      background: var(--header-white);
+      backdrop-filter: blur(8px);
+      padding: 20px;
+      box-shadow: 0 2px 14px rgba(79, 70, 181, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .top-bar-inner {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .site-brand {
+      font-size: 1.35rem;
+      font-weight: 800;
+      background: var(--blue-purple-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 28px 20px;
+    }
+
+    .welcome-card {
+      background: var(--card-white);
+      border-radius: 22px;
+      padding: 26px 24px;
+      margin-bottom: 28px;
+      box-shadow: 0 6px 20px rgba(79, 142, 247, 0.12);
+      text-align: center;
+      border: 1px solid rgba(123, 97, 255, 0.15);
+    }
+
+    .clock-display {
+      font-size: 2.6rem;
+      font-weight: 800;
+      background: var(--blue-purple-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 0 0 4px;
+    }
+
+    .date-display {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0 0 16px;
+    }
+
+    .quote-text {
+      font-size: 0.96rem;
+      font-style: italic;
+      color: var(--indigo-dark);
+      background: linear-gradient(135deg, #e8f0ff, #efe8ff);
+      padding: 11px 16px;
+      border-radius: 12px;
+      margin: 0;
+    }
+
+    .section-heading {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--indigo-mid);
+      margin: 0 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-link {
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      margin-bottom: 14px;
+    }
+
+    .card {
+      background: var(--card-white);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 4px 16px rgba(79, 70, 181, 0.08);
+      border: 1px solid rgba(123, 97, 255, 0.12);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(79, 142, 247, 0.18);
+    }
+
+    .card-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #dce8ff, #eae0ff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      flex-shrink: 0;
+    }
+
+    .card-info {
+      flex: 1;
+    }
+
+    .card-info h3 {
+      margin: 0 0 4px;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--indigo-dark);
+    }
+
+    .card-info p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .card-arrow {
+      color: var(--indigo-mid);
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <h1 class="site-brand">🦋 My Cozy Space</h1>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="welcome-card">
+      <div class="clock-display">WELCOME A.</div>
+      <p class="quote-text" contenteditable="true">"I'd rather be an interesting collection of contradictions than a predictable story. ♡"</p>
+    </div>
+
+    <h2 class="section-heading">💙💜 Explore My Space</h2>
+
+    <a href="index.html" class="card-link">
+      <div class="card">
+        <div class="card-icon">🏠</div>
+        <div class="card-info">
+          <h3>Home</h3>
+          <p>Your welcome page and favorite quote.</p>
+        </div>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="journal.html" class="card-link">
+      <div class="card">
+        <div class="card-icon">📔</div>
+        <div class="card-info">
+          <h3>My Journal</h3>
+          <p>Thoughts, experiences, random entries, stories, and friends.</p>
+        </div>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="collections.html" class="card-link">
+      <div class="card">
+        <div class="card-icon">✨</div>
+        <div class="card-info">
+          <h3>Collections</h3>
+          <p>Favorite pictures, music, videos, and other things.</p>
+        </div>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="library.html" class="card-link">
+      <div class="card">
+        <div class="card-icon">📚</div>
+        <div class="card-info">
+          <h3>My Library</h3>
+          <p>Books, articles, and interesting information.</p>
+        </div>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="todo.html" class="card-link">
+      <div class="card">
+        <div class="card-icon">✅</div>
+        <div class="card-info">
+          <h3>To-do</h3>
+          <p>Tasks, reminders, and personal plans.</p>
+        </div>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="vault.html" class="card-link">
+      <div class="card">
+        <div class="card-icon">🔒</div>
+        <div class="card-info">
+          <h3>The Vault</h3>
+          <p>Things you want to keep private.</p>
+        </div>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="quizzes.html" class="card-link">
+      <div class="card">
+        <div class="card-icon">🧠</div>
+        <div class="card-info">
+          <h3>Quizzes</h3>
+          <p>Fun personality tests, trivia, and self-made quizzes.</p>
+        </div>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+  </main>
+</body>
+</html>

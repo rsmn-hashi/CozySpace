@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collections • My Cozy Space</title>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(160deg, #dce8ff 0%, #e6dfff 50%, #f1e6ff 100%);
+      --header-white: rgba(255, 255, 255, 0.92);
+      --card-white: #ffffff;
+      --indigo-dark: #2e2a72;
+      --pill-soft: #e6ebff;
+      --blue-purple-gradient: linear-gradient(135deg, #4f8ef7 0%, #7b61ff 50%, #a855f7 100%);
+      --text-main: #232054;
+      --text-muted: #555285;
+      --border-soft: #dcd8f8;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg-gradient);
+      min-height: 100vh;
+      color: var(--text-main);
+      padding-bottom: 70px;
+    }
+
+    .top-bar {
+      background: var(--header-white);
+      padding: 18px 20px;
+      box-shadow: 0 2px 14px rgba(79, 70, 181, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .top-bar-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .site-brand {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--indigo-dark);
+      margin: 0;
+      text-decoration: none;
+    }
+
+    .home-back-btn {
+      text-decoration: none;
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      background: var(--pill-soft);
+      color: var(--indigo-dark);
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 28px 20px;
+    }
+
+    .page-title {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--indigo-dark);
+      margin: 0 0 6px;
+    }
+
+    .page-subtitle {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      margin: 0 0 24px;
+    }
+
+    .write-card {
+      background: var(--card-white);
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 26px;
+      box-shadow: 0 6px 20px rgba(79, 142, 247, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    input[type="text"], select, input[type="file"] {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-soft);
+      font-size: 0.94rem;
+      font-family: inherit;
+      background-color: #ffffff;
+      color: #232054;
+    }
+
+    .form-row input[type="text"] { flex: 1; min-width: 200px; }
+    .form-row select { width: 190px; font-weight: 600; color: #2e2a72; }
+
+    .file-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--indigo-dark);
+      margin-bottom: -6px;
+    }
+
+    .btn-save {
+      background: var(--blue-purple-gradient);
+      color: #ffffff;
+      border: none;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      align-self: flex-end;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .pill-btn {
+      border: none;
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--indigo-dark);
+    }
+
+    .pill-btn.active {
+      background: var(--blue-purple-gradient);
+      color: #ffffff;
+    }
+
+    .item-card {
+      background: var(--card-white);
+      border-radius: 18px;
+      padding: 20px 22px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 16px rgba(79, 70, 181, 0.08);
+    }
+
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      background: linear-gradient(135deg, #e4edff, #ede4ff);
+      color: var(--indigo-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .item-title { font-size: 1.15rem; font-weight: 700; color: var(--indigo-dark); margin: 0 0 6px; }
+    .item-note { font-size: 0.94rem; color: var(--text-muted); line-height: 1.5; margin: 0 0 12px; }
+    .media-img { width: 100%; max-height: 360px; object-fit: cover; border-radius: 12px; margin-top: 6px; }
+    .media-video { width: 100%; max-height: 360px; border-radius: 12px; margin-top: 6px; }
+    .media-audio { width: 100%; height: 38px; margin-top: 6px; }
+    .btn-delete { background: transparent; border: none; color: #938eb8; font-size: 0.82rem; cursor: pointer; }
+    .btn-delete:hover { color: #e11d48; }
+    .empty-box { background: rgba(255, 255, 255, 0.7); border: 1.5px dashed #c4bdf5; border-radius: 18px; padding: 28px 20px; text-align: center; color: var(--text-muted); }
+  </style>
+</head>
+
+<body>
+
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <a href="index.html" class="site-brand">🦋 My Cozy Space</a>
+      <a href="index.html" class="home-back-btn">← Home</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="page-title">✨ Collections</h1>
+    <p class="page-subtitle">Favorite pictures, music, videos, and other things I love.</p>
+
+    <div class="write-card">
+      <div class="form-row">
+        <input type="text" id="itemTitle" placeholder="Title or name...">
+        <select id="itemCategory">
+          <option value="Pictures">🖼️ Pictures</option>
+          <option value="Music">🎵 Music</option>
+          <option value="Videos">🎬 Videos</option>
+          <option value="Other">💜 Other Things</option>
+        </select>
+      </div>
+      <input type="text" id="itemNote" placeholder="Short note or why I love this (optional)...">
+      <label class="file-label">Upload Picture, Audio, or Video (optional)</label>
+      <input type="file" id="itemFile" accept="image/*,audio/*,video/*">
+      <button type="button" id="saveBtn" class="btn-save">Add to Collection</button>
+    </div>
+
+    <div class="filter-pills" id="filterBar">
+      <button type="button" class="pill-btn active" data-cat="All">All</button>
+      <button type="button" class="pill-btn" data-cat="Pictures">🖼️ Pictures</button>
+      <button type="button" class="pill-btn" data-cat="Music">🎵 Music</button>
+      <button type="button" class="pill-btn" data-cat="Videos">🎬 Videos</button>
+      <button type="button" class="pill-btn" data-cat="Other">💜 Other Things</button>
+    </div>
+
+    <div id="itemsList"></div>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'cozySpace_collections_v2';
+    let currentFilter = 'All';
+    let items = [];
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) items = JSON.parse(saved);
+    } catch (e) {
+      items = [];
+    }
+
+    const categoryLabels = {
+      Pictures: '🖼️ Pictures',
+      Music: '🎵 Music',
+      Videos: '🎬 Videos',
+      Other: '💜 Other Things'
+    };
+
+    function persist() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      } catch (e) {}
+    }
+
+    function escapeText(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function render() {
+      const container = document.getElementById('itemsList');
+      const filtered = currentFilter === 'All'
+        ? items
+        : items.filter(item => item.category === currentFilter);
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<div class="empty-box">Nothing added in this collection yet. Add your first favorite above!</div>';
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
+        let mediaHTML = '';
+        const url = item.mediaUrl || '';
+        const type = item.mediaType || '';
+
+        if (url && type.indexOf('image') === 0) {
+          mediaHTML = '<img src="' + url + '" class="media-img" alt="Collection picture">';
+        } else if (url && type.indexOf('audio') === 0) {
+          mediaHTML = '<audio controls src="' + url + '" class="media-audio"></audio>';
+        } else if (url && type.indexOf('video') === 0) {
+          mediaHTML = '<video controls src="' + url + '" class="media-video"></video>';
+        }
+
+        return '<div class="item-card">' +
+          '<div class="item-top">' +
+            '<span class="badge">' + (categoryLabels[item.category] || item.category) + '</span>' +
+            '<button type="button" class="btn-delete" data-id="' + item.id + '">Delete</button>' +
+          '</div>' +
+          '<h3 class="item-title">' + escapeText(item.title) + '</h3>' +
+          (item.note ? '<p class="item-note">' + escapeText(item.note) + '</p>' : '') +
+          mediaHTML +
+        '</div>';
+      }).join('');
+    }
+
+    document.getElementById('saveBtn').addEventListener('click', function () {
+      const titleEl = document.getElementById('itemTitle');
+      const catEl = document.getElementById('itemCategory');
+      const noteEl = document.getElementById('itemNote');
+      const fileEl = document.getElementById('itemFile');
+
+      const title = titleEl.value.trim();
+      const category = catEl.value;
+      const note = noteEl.value.trim();
+      const file = fileEl.files[0];
+
+      if (!title) {
+        alert('Please give your item a title first!');
+        return;
+      }
+
+      let mediaUrl = '';
+      let mediaType = '';
+      if (file) {
+        mediaUrl = URL.createObjectURL(file);
+        mediaType = file.type;
+      }
+
+      items.unshift({
+        id: Date.now(),
+        title: title,
+        category: category,
+        note: note,
+        mediaUrl: mediaUrl,
+        mediaType: mediaType
+      });
+
+      persist();
+      titleEl.value = '';
+      noteEl.value = '';
+      fileEl.value = '';
+      render();
+    });
+
+    document.getElementById('filterBar').addEventListener('click', function (e) {
+      const btn = e.target.closest('.pill-btn');
+      if (!btn) return;
+      currentFilter = btn.getAttribute('data-cat');
+      document.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      render();
+    });
+
+    document.getElementById('itemsList').addEventListener('click', function (e) {
+      const delBtn = e.target.closest('.btn-delete');
+      if (!delBtn) return;
+      const id = Number(delBtn.getAttribute('data-id'));
+      items = items.filter(item => item.id !== id);
+      persist();
+      render();
+    });
+
+    render();
+  </script>
+
+</body>
+</html>

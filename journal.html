@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Journal • My Cozy Space</title>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(160deg, #dce8ff 0%, #e6dfff 50%, #f1e6ff 100%);
+      --header-white: rgba(255, 255, 255, 0.92);
+      --card-white: #ffffff;
+      --indigo-dark: #2e2a72;
+      --pill-soft: #e6ebff;
+      --blue-purple-gradient: linear-gradient(135deg, #4f8ef7 0%, #7b61ff 50%, #a855f7 100%);
+      --text-main: #232054;
+      --text-muted: #555285;
+      --border-soft: #dcd8f8;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg-gradient);
+      min-height: 100vh;
+      color: var(--text-main);
+      padding-bottom: 70px;
+    }
+
+    .top-bar {
+      background: var(--header-white);
+      padding: 18px 20px;
+      box-shadow: 0 2px 14px rgba(79, 70, 181, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .top-bar-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .site-brand {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--indigo-dark);
+      margin: 0;
+      text-decoration: none;
+    }
+
+    .home-back-btn {
+      text-decoration: none;
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      background: var(--pill-soft);
+      color: var(--indigo-dark);
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 28px 20px;
+    }
+
+    .page-title {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--indigo-dark);
+      margin: 0 0 6px;
+    }
+
+    .page-subtitle {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      margin: 0 0 24px;
+    }
+
+    .write-card {
+      background: var(--card-white);
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 26px;
+      box-shadow: 0 6px 20px rgba(79, 142, 247, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    input[type="text"], select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-soft);
+      font-size: 0.96rem;
+      font-family: inherit;
+      background-color: #ffffff;
+      color: #232054;
+    }
+
+    .form-row input[type="text"] { flex: 1; min-width: 200px; }
+    .form-row select { width: 185px; font-weight: 600; color: #2e2a72; }
+    textarea { min-height: 130px; resize: vertical; line-height: 1.55; }
+
+    .btn-save {
+      background: var(--blue-purple-gradient);
+      color: #ffffff;
+      border: none;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      align-self: flex-end;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .pill-btn {
+      border: none;
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--indigo-dark);
+    }
+
+    .pill-btn.active {
+      background: var(--blue-purple-gradient);
+      color: #ffffff;
+    }
+
+    .entry-card {
+      background: var(--card-white);
+      border-radius: 18px;
+      padding: 20px 22px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 16px rgba(79, 70, 181, 0.08);
+    }
+
+    .entry-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      background: linear-gradient(135deg, #e4edff, #ede4ff);
+      color: var(--indigo-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .entry-title { font-size: 1.16rem; font-weight: 700; color: var(--indigo-dark); margin: 0 0 8px; }
+    .entry-body { font-size: 0.95rem; color: var(--text-main); line-height: 1.6; margin: 0; white-space: pre-wrap; }
+    .btn-delete { background: transparent; border: none; color: #938eb8; font-size: 0.82rem; cursor: pointer; }
+    .btn-delete:hover { color: #e11d48; }
+    .empty-box { background: rgba(255, 255, 255, 0.7); border: 1.5px dashed #c4bdf5; border-radius: 18px; padding: 28px 20px; text-align: center; color: var(--text-muted); }
+  </style>
+</head>
+
+<body>
+
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <a href="index.html" class="site-brand">🦋 My Cozy Space</a>
+      <a href="index.html" class="home-back-btn">← Home</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="page-title">📔 My Journal</h1>
+    <p class="page-subtitle">A space for my thoughts, experiences, random entries, stories, and memories with friends.</p>
+
+    <div class="write-card">
+      <div class="form-row">
+        <input type="text" id="entryTitle" placeholder="Entry title...">
+        <select id="entryCategory">
+          <option value="Thoughts">💭 Thoughts</option>
+          <option value="Experiences">🌸 Experiences</option>
+          <option value="Random">✨ Random</option>
+          <option value="Stories">📖 Stories</option>
+          <option value="Friends">💜 Friends</option>
+        </select>
+      </div>
+      <textarea id="entryText" placeholder="Write whatever is on your mind today..."></textarea>
+      <button type="button" id="saveBtn" class="btn-save">Save Entry</button>
+    </div>
+
+    <div class="filter-pills" id="filterBar">
+      <button type="button" class="pill-btn active" data-cat="All">All</button>
+      <button type="button" class="pill-btn" data-cat="Thoughts">💭 Thoughts</button>
+      <button type="button" class="pill-btn" data-cat="Experiences">🌸 Experiences</button>
+      <button type="button" class="pill-btn" data-cat="Random">✨ Random</button>
+      <button type="button" class="pill-btn" data-cat="Stories">📖 Stories</button>
+      <button type="button" class="pill-btn" data-cat="Friends">💜 Friends</button>
+    </div>
+
+    <div id="entriesList"></div>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'cozySpace_journal_entries';
+    let currentFilter = 'All';
+    let entries = [];
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) entries = JSON.parse(saved);
+    } catch (e) {
+      entries = [];
+    }
+
+    const categoryLabels = {
+      Thoughts: '💭 Thoughts',
+      Experiences: '🌸 Experiences',
+      Random: '✨ Random',
+      Stories: '📖 Stories',
+      Friends: '💜 Friends'
+    };
+
+    function persist() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(entries)); } catch (e) {}
+    }
+
+    function escapeText(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function render() {
+      const container = document.getElementById('entriesList');
+      const filtered = currentFilter === 'All'
+        ? entries
+        : entries.filter(item => item.category === currentFilter);
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<div class="empty-box">No entries here yet. Write one above and click Save Entry!</div>';
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => `
+        <div class="entry-card">
+          <div class="entry-top">
+            <span class="badge">${categoryLabels[item.category] || item.category}</span>
+            <button type="button" class="btn-delete" data-id="${item.id}">Delete</button>
+          </div>
+          <h3 class="entry-title">${escapeText(item.title)}</h3>
+          <p class="entry-body">${escapeText(item.text)}</p>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('saveBtn').addEventListener('click', function () {
+      const titleEl = document.getElementById('entryTitle');
+      const catEl = document.getElementById('entryCategory');
+      const textEl = document.getElementById('entryText');
+
+      const title = titleEl.value.trim();
+      const category = catEl.value;
+      const text = textEl.value.trim();
+
+      if (!title || !text) {
+        alert('Please write both a title and your entry text first!');
+        return;
+      }
+
+      entries.unshift({ id: Date.now(), title: title, category: category, text: text });
+      persist();
+      titleEl.value = '';
+      textEl.value = '';
+      render();
+    });
+
+    document.getElementById('filterBar').addEventListener('click', function (e) {
+      const btn = e.target.closest('.pill-btn');
+      if (!btn) return;
+      currentFilter = btn.getAttribute('data-cat');
+      document.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      render();
+    });
+
+    document.getElementById('entriesList').addEventListener('click', function (e) {
+      const delBtn = e.target.closest('.btn-delete');
+      if (!delBtn) return;
+      const id = Number(delBtn.getAttribute('data-id'));
+      entries = entries.filter(item => item.id !== id);
+      persist();
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

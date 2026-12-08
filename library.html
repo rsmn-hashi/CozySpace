@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Library • My Cozy Space</title>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(160deg, #dce8ff 0%, #e6dfff 50%, #f1e6ff 100%);
+      --header-white: rgba(255, 255, 255, 0.92);
+      --card-white: #ffffff;
+      --indigo-dark: #2e2a72;
+      --indigo-mid: #4f46b5;
+      --pill-soft: #e6ebff;
+      --blue-purple-gradient: linear-gradient(135deg, #4f8ef7 0%, #7b61ff 50%, #a855f7 100%);
+      --text-main: #232054;
+      --text-muted: #555285;
+      --border-soft: #dcd8f8;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg-gradient);
+      min-height: 100vh;
+      color: var(--text-main);
+      padding-bottom: 70px;
+    }
+
+    .top-bar {
+      background: var(--header-white);
+      padding: 18px 20px;
+      box-shadow: 0 2px 14px rgba(79, 70, 181, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .top-bar-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .site-brand {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--indigo-dark);
+      margin: 0;
+      text-decoration: none;
+    }
+
+    .home-back-btn {
+      text-decoration: none;
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      background: var(--pill-soft);
+      color: var(--indigo-dark);
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 28px 20px;
+    }
+
+    .page-title {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--indigo-dark);
+      margin: 0 0 6px;
+    }
+
+    .page-subtitle {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      margin: 0 0 24px;
+    }
+
+    .write-card {
+      background: var(--card-white);
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 26px;
+      box-shadow: 0 6px 20px rgba(79, 142, 247, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    input[type="text"], select, textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-soft);
+      font-size: 0.94rem;
+      font-family: inherit;
+      background-color: #ffffff;
+      color: #232054;
+    }
+
+    .form-row input[type="text"] { flex: 1; min-width: 200px; }
+    .form-row select { width: 215px; font-weight: 600; color: #2e2a72; }
+    textarea { min-height: 100px; resize: vertical; line-height: 1.55; }
+
+    .btn-save {
+      background: var(--blue-purple-gradient);
+      color: #ffffff;
+      border: none;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      align-self: flex-end;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .pill-btn {
+      border: none;
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--indigo-dark);
+    }
+
+    .pill-btn.active {
+      background: var(--blue-purple-gradient);
+      color: #ffffff;
+    }
+
+    .item-card {
+      background: var(--card-white);
+      border-radius: 18px;
+      padding: 20px 22px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 16px rgba(79, 70, 181, 0.08);
+    }
+
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      background: linear-gradient(135deg, #e4edff, #ede4ff);
+      color: var(--indigo-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .item-title { font-size: 1.15rem; font-weight: 700; color: var(--indigo-dark); margin: 0 0 4px; }
+    .item-author { font-size: 0.86rem; font-weight: 600; color: var(--indigo-mid); margin: 0 0 8px; }
+    .item-notes { font-size: 0.94rem; color: var(--text-main); line-height: 1.55; margin: 0; white-space: pre-wrap; }
+    .item-link { display: inline-block; margin-top: 10px; font-size: 0.86rem; font-weight: 700; color: var(--indigo-mid); text-decoration: none; }
+    .item-link:hover { text-decoration: underline; }
+    .btn-delete { background: transparent; border: none; color: #938eb8; font-size: 0.82rem; cursor: pointer; }
+    .btn-delete:hover { color: #e11d48; }
+    .empty-box { background: rgba(255, 255, 255, 0.7); border: 1.5px dashed #c4bdf5; border-radius: 18px; padding: 28px 20px; text-align: center; color: var(--text-muted); }
+  </style>
+</head>
+
+<body>
+
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <a href="index.html" class="site-brand">🦋 My Cozy Space</a>
+      <a href="index.html" class="home-back-btn">← Home</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="page-title">📚 My Library</h1>
+    <p class="page-subtitle">Books, articles, and interesting information I want to remember.</p>
+
+    <div class="write-card">
+      <div class="form-row">
+        <input type="text" id="libTitle" placeholder="Title of book, article, or topic...">
+        <select id="libCategory">
+          <option value="Books">📖 Books</option>
+          <option value="Articles">📰 Articles</option>
+          <option value="Info">💡 Interesting Info</option>
+        </select>
+      </div>
+      <input type="text" id="libAuthor" placeholder="Author or source (optional)...">
+      <textarea id="libNotes" placeholder="Key takeaways, quotes, or summary..."></textarea>
+      <input type="text" id="libLink" placeholder="Link URL (optional, e.g., https://...)">
+      <button type="button" id="saveBtn" class="btn-save">Save to Library</button>
+    </div>
+
+    <div class="filter-pills" id="filterBar">
+      <button type="button" class="pill-btn active" data-cat="All">All</button>
+      <button type="button" class="pill-btn" data-cat="Books">📖 Books</button>
+      <button type="button" class="pill-btn" data-cat="Articles">📰 Articles</button>
+      <button type="button" class="pill-btn" data-cat="Info">💡 Interesting Info</button>
+    </div>
+
+    <div id="libraryList"></div>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'cozySpace_library_v1';
+    let currentFilter = 'All';
+    let items = [];
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) items = JSON.parse(saved);
+    } catch (e) {
+      items = [];
+    }
+
+    const categoryLabels = {
+      Books: '📖 Books',
+      Articles: '📰 Articles',
+      Info: '💡 Interesting Info'
+    };
+
+    function persist() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      } catch (e) {}
+    }
+
+    function escapeText(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function render() {
+      const container = document.getElementById('libraryList');
+      const filtered = currentFilter === 'All'
+        ? items
+        : items.filter(item => item.category === currentFilter);
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<div class="empty-box">Nothing saved in your library yet. Add a book, article, or fun fact above!</div>';
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
+        return '<div class="item-card">' +
+          '<div class="item-top">' +
+            '<span class="badge">' + (categoryLabels[item.category] || item.category) + '</span>' +
+            '<button type="button" class="btn-delete" data-id="' + item.id + '">Delete</button>' +
+          '</div>' +
+          '<h3 class="item-title">' + escapeText(item.title) + '</h3>' +
+          (item.author ? '<p class="item-author">By ' + escapeText(item.author) + '</p>' : '') +
+          (item.notes ? '<p class="item-notes">' + escapeText(item.notes) + '</p>' : '') +
+          (item.link ? '<a href="' + escapeText(item.link) + '" target="_blank" class="item-link">Open Link →</a>' : '') +
+        '</div>';
+      }).join('');
+    }
+
+    document.getElementById('saveBtn').addEventListener('click', function () {
+      const titleEl = document.getElementById('libTitle');
+      const catEl = document.getElementById('libCategory');
+      const authorEl = document.getElementById('libAuthor');
+      const notesEl = document.getElementById('libNotes');
+      const linkEl = document.getElementById('libLink');
+
+      const title = titleEl.value.trim();
+      const category = catEl.value;
+      const author = authorEl.value.trim();
+      const notes = notesEl.value.trim();
+      const link = linkEl.value.trim();
+
+      if (!title) {
+        alert('Please enter a title first!');
+        return;
+      }
+
+      items.unshift({
+        id: Date.now(),
+        title: title,
+        category: category,
+        author: author,
+        notes: notes,
+        link: link
+      });
+
+      persist();
+      titleEl.value = '';
+      authorEl.value = '';
+      notesEl.value = '';
+      linkEl.value = '';
+      render();
+    });
+
+    document.getElementById('filterBar').addEventListener('click', function (e) {
+      const btn = e.target.closest('.pill-btn');
+      if (!btn) return;
+      currentFilter = btn.getAttribute('data-cat');
+      document.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      render();
+    });
+
+    document.getElementById('libraryList').addEventListener('click', function (e) {
+      const delBtn = e.target.closest('.btn-delete');
+      if (!delBtn) return;
+      const id = Number(delBtn.getAttribute('data-id'));
+      items = items.filter(item => item.id !== id);
+      persist();
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

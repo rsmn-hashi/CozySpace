@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quizzes • My Cozy Space</title>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(160deg, #dce8ff 0%, #e6dfff 50%, #f1e6ff 100%);
+      --header-white: rgba(255, 255, 255, 0.92);
+      --card-white: #ffffff;
+      --indigo-dark: #2e2a72;
+      --indigo-mid: #4f46b5;
+      --pill-soft: #e6ebff;
+      --blue-purple-gradient: linear-gradient(135deg, #4f8ef7 0%, #7b61ff 50%, #a855f7 100%);
+      --text-main: #232054;
+      --text-muted: #555285;
+      --border-soft: #dcd8f8;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg-gradient);
+      min-height: 100vh;
+      color: var(--text-main);
+      padding-bottom: 70px;
+    }
+
+    .top-bar {
+      background: var(--header-white);
+      padding: 18px 20px;
+      box-shadow: 0 2px 14px rgba(79, 70, 181, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .top-bar-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .site-brand {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--indigo-dark);
+      margin: 0;
+      text-decoration: none;
+    }
+
+    .home-back-btn {
+      text-decoration: none;
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      background: var(--pill-soft);
+      color: var(--indigo-dark);
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 28px 20px;
+    }
+
+    .page-title { font-size: 2rem; font-weight: 800; color: var(--indigo-dark); margin: 0 0 6px; }
+    .page-subtitle { font-size: 0.96rem; color: var(--text-muted); margin: 0 0 24px; }
+
+    .quiz-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .pill-btn {
+      border: none;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--indigo-dark);
+    }
+
+    .pill-btn.active {
+      background: var(--blue-purple-gradient);
+      color: #ffffff;
+    }
+
+    .quiz-card {
+      background: var(--card-white);
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: 0 6px 22px rgba(79, 142, 247, 0.12);
+    }
+
+    .quiz-heading { font-size: 1.35rem; font-weight: 800; color: var(--indigo-dark); margin: 0 0 18px; }
+
+    .q-block { margin-bottom: 20px; }
+    .q-text { font-size: 1rem; font-weight: 700; color: var(--indigo-dark); margin: 0 0 10px; }
+
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .opt-btn {
+      text-align: left;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-soft);
+      background: #faf9ff;
+      color: var(--text-main);
+      font-size: 0.94rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .opt-btn:hover { background: #eef2ff; }
+
+    .opt-btn.selected {
+      background: linear-gradient(135deg, #dce8ff, #eae0ff);
+      border-color: #7b61ff;
+      font-weight: 700;
+      color: var(--indigo-dark);
+    }
+
+    .btn-primary {
+      background: var(--blue-purple-gradient);
+      color: #ffffff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .result-box {
+      margin-top: 22px;
+      padding: 20px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #e6eeff, #efe6ff);
+      text-align: center;
+      display: none;
+    }
+
+    .result-title { font-size: 1.3rem; font-weight: 800; color: var(--indigo-dark); margin: 0 0 6px; }
+    .result-desc { font-size: 0.95rem; color: var(--text-main); margin: 0; line-height: 1.5; }
+  </style>
+</head>
+
+<body>
+
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <a href="index.html" class="site-brand">🦋 My Cozy Space</a>
+      <a href="index.html" class="home-back-btn">← Home</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="page-title">🧠 Quizzes</h1>
+    <p class="page-subtitle">Pick a fun quiz below and see your result!</p>
+
+    <div class="quiz-tabs" id="quizTabs">
+      <button type="button" class="pill-btn active" data-quiz="0">🦋 Cozy Aesthetic</button>
+      <button type="button" class="pill-btn" data-quiz="1">💜 Blue or Purple Vibe</button>
+      <button type="button" class="pill-btn" data-quiz="2">🌙 Ideal Day Off</button>
+      <button type="button" class="pill-btn" data-quiz="3">🍰 Comfort Food</button>
+      <button type="button" class="pill-btn" data-quiz="4">🎧 Music Soul</button>
+      <button type="button" class="pill-btn" data-quiz="5">💌 Friend Group Role</button>
+      <button type="button" class="pill-btn" data-quiz="6">✨ Main Character Era</button>
+      <button type="button" class="pill-btn" data-quiz="7">🔮 Future Vibe</button>
+      <button type="button" class="pill-btn" data-quiz="8">🌟 Ultimate Aesthetic (10 Qs)</button>
+      <button type="button" class="pill-btn" data-quiz="9">🦋 Friend Personality (10 Qs)</button>
+      <button type="button" class="pill-btn" data-quiz="10">🌌 Dream World (10 Qs)</button>
+    </div>
+
+    <div class="quiz-card">
+      <h2 class="quiz-heading" id="quizTitle"></h2>
+      <div id="questionsArea"></div>
+      <button type="button" id="submitQuizBtn" class="btn-primary">See My Result ✨</button>
+
+      <div class="result-box" id="resultBox">
+        <h3 class="result-title" id="resultTitle"></h3>
+        <p class="result-desc" id="resultDesc"></p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const quizzes = [
+      {
+        title: "🦋 What's Your Cozy Aesthetic?",
+        questions: [
+          {
+            q: "1. Pick your ideal background sound:",
+            options: [
+              { text: "Soft rain tapping on the window", type: "A" },
+              { text: "Lo-fi beats with headphones on", type: "B" },
+              { text: "Late night playlist with fairy lights", type: "C" }
+            ]
+          },
+          {
+            q: "2. Choose a cozy drink:",
+            options: [
+              { text: "Iced vanilla latte", type: "A" },
+              { text: "Warm chamomile or lavender tea", type: "B" },
+              { text: "Hot chocolate with marshmallows", type: "C" }
+            ]
+          },
+          {
+            q: "3. Pick a weekend activity:",
+            options: [
+              { text: "Journaling and organizing my space", type: "A" },
+              { text: "Listening to music and daydreaming", type: "B" },
+              { text: "Staying up late talking with my favorite people", type: "C" }
+            ]
+          }
+        ],
+        results: {
+          A: { title: "☁️ Soft Cloud Minimalist", desc: "You love peaceful mornings, clean aesthetic spaces, and romanticizing the little moments in life." },
+          B: { title: "🪻 Lavender Dreamer", desc: "Thoughtful, creative, and deeply in tune with music and moods—your mind is a whole universe." },
+          C: { title: "✨ Midnight Starlight", desc: "You come alive at night, treasure deep conversations with your favorite people, and keep the best memories." }
+        }
+      },
+      {
+        title: "💜 Which Blue-Purple Shade Matches Your Mood?",
+        questions: [
+          {
+            q: "1. How is your energy today?",
+            options: [
+              { text: "Calm, breezy, and refreshed", type: "A" },
+              { text: "Creative, imaginative, and a little mysterious", type: "B" },
+              { text: "Soft, gentle, and sweet", type: "C" }
+            ]
+          },
+          {
+            q: "2. Pick a sky:",
+            options: [
+              { text: "Clear morning sky blue", type: "A" },
+              { text: "Deep twilight indigo", type: "B" },
+              { text: "Pastel sunset periwinkle", type: "C" }
+            ]
+          }
+        ],
+        results: {
+          A: { title: "🩵 Sky Periwinkle Blue", desc: "Fresh, open-hearted, and bringing calm energy wherever you go." },
+          B: { title: "🔮 Velvet Midnight Indigo", desc: "Deep, intuitive, and full of quiet magic and cool ideas." },
+          C: { title: "🪻 Pastel Lilac Mist", desc: "Warm, comforting, and effortlessly aesthetic." }
+        }
+      },
+      {
+        title: "🌙 What's Your Ideal Day Off?",
+        questions: [
+          {
+            q: "1. First thing you do when you wake up:",
+            options: [
+              { text: "Stay in bed scrolling and listening to music", type: "A" },
+              { text: "Make a cute drink and write in my journal", type: "B" },
+              { text: "Message my favorite person right away", type: "C" }
+            ]
+          },
+          {
+            q: "2. Evening plans:",
+            options: [
+              { text: "Binge-watching my favorite show", type: "A" },
+              { text: "Working on a fun personal project", type: "B" },
+              { text: "Laughing nonstop with friends", type: "C" }
+            ]
+          }
+        ],
+        results: {
+          A: { title: "🛌 Ultimate Recharge Day", desc: "Zero stress, full comfort, and total relaxation mode." },
+          B: { title: "🎨 Creative Cozy Day", desc: "Inspiring, productive in your own way, and super fulfilling." },
+          C: { title: "💌 Favorite People Day", desc: "Nothing beats good laughs and quality time with the people you love most." }
+        }
+      },
+      {
+        title: "🍰 Which Comfort Food Are You?",
+        questions: [
+          {
+            q: "1. What do you crave after a long day?",
+            options: [
+              { text: "Something warm, sweet, and baked", type: "A" },
+              { text: "Something savory, cheesy, or crispy", type: "B" },
+              { text: "Something cold, creamy, and refreshing", type: "C" }
+            ]
+          },
+          {
+            q: "2. How do you comfort a friend?",
+            options: [
+              { text: "Give them warm hugs and sweet words", type: "A" },
+              { text: "Make them laugh until they forget their stress", type: "B" },
+              { text: "Listen calmly and help them chill out", type: "C" }
+            ]
+          },
+          {
+            q: "3. Pick a cozy movie snack:",
+            options: [
+              { text: "Warm chocolate chip cookies", type: "A" },
+              { text: "Loaded fries or pizza", type: "B" },
+              { text: "Ice cream straight from the tub", type: "C" }
+            ]
+          }
+        ],
+        results: {
+          A: { title: "🥐 Warm Cinnamon Roll", desc: "Sweet, comforting, and loved by everyone—you make people feel instantly at home." },
+          B: { title: "🍟 Crispy Golden Fries", desc: "Fun, reliable, and impossible not to smile around—you bring the best energy to any hangout." },
+          C: { title: "🍨 Vanilla Bean Gelato", desc: "Cool, smooth, and refreshing—you bring calm and sweetness wherever you go." }
+        }
+      },
+      {
+        title: "🎧 What's Your Music Soul?",
+        questions: [
+          {
+            q: "1. When do you listen to music the most?",
+            options: [
+              { text: "Late at night staring at the ceiling", type: "A" },
+              { text: "Walking around pretending I'm in a movie", type: "B" },
+              { text: "Getting ready or hyping myself up", type: "C" }
+            ]
+          },
+          {
+            q: "2. What makes a song an instant favorite?",
+            options: [
+              { text: "Lyrics that hit straight to the heart", type: "A" },
+              { text: "Dreamy vocals and aesthetic beats", type: "B" },
+              { text: "A catchy chorus I can sing at full volume", type: "C" }
+            ]
+          }
+        ],
+        results: {
+          A: { title: "🎻 Midnight Lyricist", desc: "You feel every word deeply and have a song saved for every specific emotion." },
+          B: { title: "🌌 Dream-Pop Daydreamer", desc: "Your playlists sound like floating on purple clouds at sunset." },
+          C: { title: "🎤 Main Stage Icon", desc: "You bring energy, sing your heart out, and turn any room into a concert." }
+        }
+      },
+      {
+        title: "💌 What's Your Role in the Friend Group?",
+        questions: [
+          {
+            q: "1. In the group chat, you're usually the one...",
+            options: [
+              { text: "Sending funny voice notes and random memes", type: "A" },
+              { text: "Checking in to make sure everyone is okay", type: "B" },
+              { text: "Coming up with chaotic or fun ideas", type: "C" }
+            ]
+          },
+          {
+            q: "2. When everyone hangs out, you're:",
+            options: [
+              { text: "Making everyone laugh until their stomach hurts", type: "A" },
+              { text: "Taking candid photos and remembering little details", type: "B" },
+              { text: "Keeping the vibe alive no matter what", type: "C" }
+            ]
+          }
+        ],
+        results: {
+          A: { title: "😂 The Certified Comedian", desc: "Your laugh and iconic phrases are legendary—nobody has a boring day when you're around." },
+          B: { title: "🌷 The Heart & Archivist", desc: "You notice the little things, remember everyone's favorites, and keep the memories alive." },
+          C: { title: "⚡ The Spark", desc: "You bring spontaneous fun, big energy, and unforgettable stories to the group." }
+        }
+      },
+      {
+        title: "✨ Which Main Character Era Are You In?",
+        questions: [
+          {
+            q: "1. What's your biggest focus right now?",
+            options: [
+              { text: "Protecting my peace and romanticizing my life", type: "A" },
+              { text: "Leveling up, learning new things, and glowing up", type: "B" },
+              { text: "Making memories with my favorite people", type: "C" }
+            ]
+          },
+          {
+            q: "2. Pick an aesthetic symbol:",
+            options: [
+              { text: "🦋 A blue butterfly", type: "A" },
+              { text: "👑 A sparkling crown", type: "B" },
+              { text: "📸 A vintage camera", type: "C" }
+            ]
+          }
+        ],
+        results: {
+          A: { title: "🦋 Soft Healing & Peace Era", desc: "You're choosing calm, cozy spaces, and things that genuinely make your soul happy." },
+          B: { title: "💎 Unstoppable Glow-Up Era", desc: "Focused, creative, and building cool things—nothing can stop your momentum." },
+          C: { title: "🎞️ Core Memories Era", desc: "Living in the moment, laughing hard, and collecting stories you'll cherish forever." }
+        }
+      },
+      {
+        title: "🔮 What Does Your Next Chapter Look Like?",
+        questions: [
+          {
+            q: "1. Pick a magic door:",
+            options: [
+              { text: "A glass door overlooking a calm blue ocean", type: "A" },
+              { text: "A velvet curtain leading to a cozy library", type: "B" },
+              { text: "A glowing archway covered in lavender flowers", type: "C" }
+            ]
+          },
+          {
+            q: "2. Pick a lucky charm:",
+            options: [
+              { text: "A silver moon necklace", type: "A" },
+              { text: "A handwritten note", type: "B" },
+              { text: "A four-leaf clover", type: "C" }
+            ]
+          }
+        ],
+        results: {
+          A: { title: "🌊 Peaceful Adventures", desc: "New horizons, fresh energy, and calm confidence are heading your way." },
+          B: { title: "📚 Secret Discoveries", desc: "Exciting new hobbies, inspirations, and creative breakthroughs are right around the corner." },
+          C: { title: "🪻 Sweet Surprises", desc: "Good luck, warm friendships, and happy little coincidences are waiting for you." }
+        }
+      },
+      {
+        title: "🌟 What Is Your Ultimate Aesthetic?",
+        questions: [
+          {
+            q: "1. Pick your favorite color combo:",
+            options: [
+              { text: "Periwinkle blue & lavender", type: "A" },
+              { text: "Warm vanilla & cream", type: "B" },
+              { text: "Midnight indigo & silver", type: "C" },
+              { text: "Pastel pink & cloud white", type: "D" }
+            ]
+          },
+          {
+            q: "2. Choose your ideal cozy drink:",
+            options: [
+              { text: "Iced blueberry or lavender latte", type: "A" },
+              { text: "Hot caramel macchiato", type: "B" },
+              { text: "Peppermint hot chocolate", type: "C" },
+              { text: "Strawberry matcha latte", type: "D" }
+            ]
+          },
+          {
+            q: "3. Pick your favorite time of day:",
+            options: [
+              { text: "Blue hour right after sunset", type: "A" },
+              { text: "Golden hour in the late afternoon", type: "B" },
+              { text: "2:00 AM when everyone is asleep", type: "C" },
+              { text: "Soft sunny morning with a breeze", type: "D" }
+            ]
+          },
+          {
+            q: "4. Choose a background sound:",
+            options: [
+              { text: "Rain tapping gently on the window", type: "A" },
+              { text: "Pages flipping in a quiet café", type: "B" },
+              { text: "Slowed + reverb lo-fi songs", type: "C" },
+              { text: "Wind chimes and soft birdsong", type: "D" }
+            ]
+          },
+          {
+            q: "5. Pick a room decoration you love:",
+            options: [
+              { text: "LED sunset lamp & sheer curtains", type: "A" },
+              { text: "Scented candles & neutral throw blankets", type: "B" },
+              { text: "Star projector & vinyl records", type: "C" },
+              { text: "Fairy lights & polaroid photo wall", type: "D" }
+            ]
+          },
+          {
+            q: "6. What's on your phone camera roll the most?",
+            options: [
+              { text: "Pretty skies and aesthetic clouds", type: "A" },
+              { text: "Drinks, pastries, and outfits", type: "B" },
+              { text: "Late night screenshots & song lyrics", type: "C" },
+              { text: "Candid photos and videos of friends", type: "D" }
+            ]
+          },
+          {
+            q: "7. Pick an emoji that matches your soul:",
+            options: [
+              { text: "🦋", type: "A" },
+              { text: "🥐", type: "B" },
+              { text: "🌌", type: "C" },
+              { text: "🌷", type: "D" }
+            ]
+          },
+          {
+            q: "8. Ideal weekend activity:",
+            options: [
+              { text: "Listening to music and daydreaming", type: "A" },
+              { text: "Journaling and organizing my space", type: "B" },
+              { text: "Binge-watching a comfort show all night", type: "C" },
+              { text: "Hanging out and laughing with my favorites", type: "D" }
+            ]
+          },
+          {
+            q: "9. Pick a weather mood:",
+            options: [
+              { text: "Cool, misty, and cloudy", type: "A" },
+              { text: "Crisp autumn sunshine", type: "B" },
+              { text: "Clear starry night", type: "C" },
+              { text: "Warm spring afternoon", type: "D" }
+            ]
+          },
+          {
+            q: "10. How do friends describe your vibe?",
+            options: [
+              { text: "Calm, dreamy, and creative", type: "A" },
+              { text: "Put-together, warm, and cozy", type: "B" },
+              { text: "Deep, soulful, and mysterious", type: "C" },
+              { text: "Sweet, thoughtful, and comforting", type: "D" }
+            ]
+          }
+        ],
+        results: {
+          A: { title: "🦋 Periwinkle Daydreamer", desc: "Soft, imaginative, and effortlessly calming—your aesthetic feels like twilight skies and your favorite playlist on repeat." },
+          B: { title: "🥐 Vanilla Minimalist", desc: "Warm, classic, and cozy—you love clean spaces, iced drinks, and romanticizing everyday routines." },
+          C: { title: "🌌 Midnight Stargazer", desc: "Poetic, deep, and soulful—you come alive after dark with late-night thoughts and comforting music." },
+          D: { title: "🌷 Pastel Softie", desc: "Sweet, sentimental, and full of charm—you treasure little memories and bring gentle warmth wherever you go." }
+        }
+      },
+      {
+        title: "🦋 Which Type of Friend Are You?",
+        questions: [
+          {
+            q: "1. In the group chat, you're usually the one...",
+            options: [
+              { text: "Sending funny voice notes and random memes", type: "A" },
+              { text: "Checking in to make sure everyone is okay", type: "B" },
+              { text: "Coming up with chaotic or fun ideas", type: "C" },
+              { text: "Reacting to everything and hyping everyone up", type: "D" }
+            ]
+          },
+          {
+            q: "2. When a friend is sad, what do you do first?",
+            options: [
+              { text: "Make them laugh until they forget their stress", type: "A" },
+              { text: "Listen patiently and give heartfelt advice", type: "B" },
+              { text: "Take them out for a spontaneous distraction", type: "C" },
+              { text: "Send a long comforting paragraph & their favorite treat", type: "D" }
+            ]
+          },
+          {
+            q: "3. What are you most famous for in your circle?",
+            options: [
+              { text: "Your contagious laugh", type: "A" },
+              { text: "Being the wise 2:00 AM therapist", type: "B" },
+              { text: "Iconic catchphrases everyone copies", type: "C" },
+              { text: "Remembering everyone's tiny favorites", type: "D" }
+            ]
+          },
+          {
+            q: "4. Pick a hangout activity:",
+            options: [
+              { text: "Sitting around roasting each other & laughing", type: "A" },
+              { text: "Deep late-night talks in the car", type: "B" },
+              { text: "Random adventure with zero plan", type: "C" },
+              { text: "Cozy movie marathon with snacks", type: "D" }
+            ]
+          },
+          {
+            q: "5. How fast do you reply to messages?",
+            options: [
+              { text: "Instant reply with 5 separate texts", type: "A" },
+              { text: "Thoughtful reply whenever I have a quiet moment", type: "B" },
+              { text: "Either in 2 seconds or 3 business days", type: "C" },
+              { text: "Always fast when someone needs me", type: "D" }
+            ]
+          },
+          {
+            q: "6. Your love language with friends:",
+            options: [
+              { text: "Playful teasing and inside jokes", type: "A" },
+              { text: "Quality time and deep conversations", type: "B" },
+              { text: "Spontaneous hangouts and shared chaos", type: "C" },
+              { text: "Little gifts, notes, and remembering details", type: "D" }
+            ]
+          },
+          {
+            q: "7. When someone starts singing randomly:",
+            options: [
+              { text: "Turn it into a dramatic comedy performance", type: "A" },
+              { text: "Smile and record them for the memories", type: "B" },
+              { text: "Join in at maximum volume immediately", type: "C" },
+              { text: "Clap and hype them up like a concert", type: "D" }
+            ]
+          },
+          {
+            q: "8. Pick a group role:",
+            options: [
+              { text: "The Comedian", type: "A" },
+              { text: "The Safe Space", type: "B" },
+              { text: "The Wildcard", type: "C" },
+              { text: "The Heart", type: "D" }
+            ]
+          },
+          {
+            q: "9. What do you save most from your friends?",
+            options: [
+              { text: "Videos of them laughing uncontrollably", type: "A" },
+              { text: "Sweet voice notes and late-night chats", type: "B" },
+              { text: "Out-of-context quotes", type: "C" },
+              { text: "Every little memory and photo together", type: "D" }
+            ]
+          },
+          {
+            q: "10. Your golden rule of friendship:",
+            options: [
+              { text: "Never let a hangout be boring", type: "A" },
+              { text: "Always be honest and trustworthy", type: "B" },
+              { text: "Make stories we'll laugh about forever", type: "C" },
+              { text: "Show people how much they're appreciated", type: "D" }
+            ]
+          }
+        ],
+        results: {
+          A: { title: "😂 The Sunshine Comedian", desc: "Your laugh and humor carry the whole group—nobody can stay in a bad mood when you're around." },
+          B: { title: "🌙 The Midnight Safe Space", desc: "Wise, comforting, and deeply loyal—you're the person everyone trusts with their real feelings." },
+          C: { title: "⚡ The Iconic Spark", desc: "Spontaneous, hilarious, and full of catchphrases—half the group's best stories started with you." },
+          D: { title: "🌷 The Thoughtful Heart", desc: "Caring, observant, and sweet—you remember the little things and make your favorite people feel truly loved." }
+        }
+      },{
+        title: "🌌 Pick Your Dream World",
+        questions: [
+          {
+            q: "1. Choose a magical place to live:",
+            options: [
+              { text: "A floating castle in purple clouds", type: "A" },
+              { text: "A cozy cottage by a calm blue lake", type: "B" },
+              { text: "A glass observatory under the Milky Way", type: "C" },
+              { text: "A secret library with endless spiral stairs", type: "D" }
+            ]
+          },
+          {
+            q: "2. Pick one superpower:",
+            options: [
+              { text: "Flying through the sky", type: "A" },
+              { text: "Controlling water and moonlight", type: "B" },
+              { text: "Time travel to relive favorite memories", type: "C" },
+              { text: "Creating cozy portals anywhere", type: "D" }
+            ]
+          },
+          {
+            q: "3. Choose a magical companion:",
+            options: [
+              { text: "A glowing blue butterfly", type: "A" },
+              { text: "A sleepy silver fox", type: "B" },
+              { text: "A tiny floating star spirit", type: "C" },
+              { text: "A wise talking cat", type: "D" }
+            ]
+          },
+          {
+            q: "4. Pick a magical item to keep in your pocket:",
+            options: [
+              { text: "A feather that makes you weightless", type: "A" },
+              { text: "A shell that plays calming ocean waves", type: "B" },
+              { text: "A compass that leads to happy surprises", type: "C" },
+              { text: "A notebook whose pages never run out", type: "D" }
+            ]
+          },
+          {
+            q: "5. What does the sky look like in your world?",
+            options: [
+              { text: "Pastel lavender & cotton candy clouds", type: "A" },
+              { text: "Clear sapphire blue with soft mist", type: "B" },
+              { text: "Deep velvet indigo filled with shooting stars", type: "C" },
+              { text: "Warm twilight with floating lanterns", type: "D" }
+            ]
+          },
+          {
+            q: "6. Pick a way to travel:",
+            options: [
+              { text: "Riding on a cloud", type: "A" },
+              { text: "A wooden boat glowing with fairy lights", type: "B" },
+              { text: "A train that runs across the stars", type: "C" },
+              { text: "Stepping through enchanted doorways", type: "D" }
+            ]
+          },
+          {
+            q: "7. What's playing in the background of your world?",
+            options: [
+              { text: "Airy harp and wind chimes", type: "A" },
+              { text: "Gentle rain and waves", type: "B" },
+              { text: "Dreamy synth & piano melodies", type: "C" },
+              { text: "Crackling fireplace & soft acoustic guitar", type: "D" }
+            ]
+          },
+          {
+            q: "8. Pick a secret hideout:",
+            options: [
+              { text: "A balcony above the clouds", type: "A" },
+              { text: "A crystal cave behind a waterfall", type: "B" },
+              { text: "A rooftop telescope tower", type: "C" },
+              { text: "A hidden greenhouse full of glowing flowers", type: "D" }
+            ]
+          },
+          {
+            q: "9. Who would you invite to your dream world first?",
+            options: [
+              { text: "My best friends for a sky party", type: "A" },
+              { text: "My favorite person for a peaceful escape", type: "B" },
+              { text: "Everyone I love to stargaze together", type: "C" },
+              { text: "Just myself at first to explore every corner", type: "D" }
+            ]
+          },
+          {
+            q: "10. Choose a blessing for your world:",
+            options: [
+              { text: "Endless freedom and lightness", type: "A" },
+              { text: "Forever peace and calm", type: "B" },
+              { text: "Infinite wonder and discovery", type: "C" },
+              { text: "Warmth, comfort, and good stories", type: "D" }
+            ]
+          }
+        ],
+        results: {
+          A: { title: "☁️ Sky Kingdom Royalty", desc: "You belong above the clouds where everything is breezy, pastel, and effortlessly free." },
+          B: { title: "🌊 Moonlight Lake Keeper", desc: "Peaceful, intuitive, and drawn to calm blue waters and quiet beauty." },
+          C: { title: "🔭 Cosmic Star Voyager", desc: "Imaginative, curious, and endlessly fascinated by magic, music, and the night sky." },
+          D: { title: "🕯️ Enchanted Sanctuary Weaver", desc: "Cozy, thoughtful, and happiest inside a warm world full of stories and favorite people." }
+        }
+      }
+    ];
+
+    let activeQuiz = 0;
+    let answers = {};
+
+    function loadQuiz(index) {
+      activeQuiz = index;
+      answers = {};
+      const quiz = quizzes[index];
+      document.getElementById('quizTitle').textContent = quiz.title;
+      document.getElementById('resultBox').style.display = 'none';
+
+      const area = document.getElementById('questionsArea');
+      area.innerHTML = quiz.questions.map((item, qIdx) => {
+        const optsHTML = item.options.map((opt, oIdx) =>
+          '<button type="button" class="opt-btn" data-q="' + qIdx + '" data-type="' + opt.type + '">' + opt.text + '</button>'
+        ).join('');
+
+        return '<div class="q-block">' +
+          '<p class="q-text">' + item.q + '</p>' +
+          '<div class="options-grid">' + optsHTML + '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    document.getElementById('quizTabs').addEventListener('click', function (e) {
+      const btn = e.target.closest('.pill-btn');
+      if (!btn) return;
+      document.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      loadQuiz(Number(btn.getAttribute('data-quiz')));
+    });
+
+    document.getElementById('questionsArea').addEventListener('click', function (e) {
+      const btn = e.target.closest('.opt-btn');
+      if (!btn) return;
+      const qIdx = btn.getAttribute('data-q');
+      const type = btn.getAttribute('data-type');
+      answers[qIdx] = type;
+
+      btn.parentElement.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+    });
+
+    document.getElementById('submitQuizBtn').addEventListener('click', function () {
+      const quiz = quizzes[activeQuiz];
+      if (Object.keys(answers).length < quiz.questions.length) {
+        alert('Answer all the questions first!');
+        return;
+      }
+
+      const counts = { A: 0, B: 0, C: 0 };
+      Object.values(answers).forEach(t => { counts[t] = (counts[t] || 0) + 1; });
+
+      let topType = 'A';
+      if (counts.B > counts[topType]) topType = 'B';
+      if (counts.C > counts[topType]) topType = 'C';
+
+      const res = quiz.results[topType];
+      document.getElementById('resultTitle').textContent = res.title;
+      document.getElementById('resultDesc').textContent = res.desc;
+      document.getElementById('resultBox').style.display = 'block';
+    });
+
+    loadQuiz(0);
+  </script>
+</body>
+</html>
